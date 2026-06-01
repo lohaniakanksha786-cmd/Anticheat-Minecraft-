@@ -11,6 +11,7 @@ public class AnticheatPlugin extends JavaPlugin {
         getLogger().info("Anticheat Plugin enabled!");
         getLogger().info("Version: " + getDescription().getVersion());
         getLogger().info("API Version: " + getDescription().getAPIVersion());
+        getLogger().info("Features: Anti-ESP, Movement Detection");
         getLogger().info("========================================");
         
         // Register commands
@@ -18,6 +19,9 @@ public class AnticheatPlugin extends JavaPlugin {
         
         // Register event listeners
         getServer().getPluginManager().registerEvents(new PlayerListener(this), this);
+        getServer().getPluginManager().registerEvents(new AntiESPListener(this), this);
+        
+        getLogger().info("All anticheat systems loaded!");
     }
 
     @Override
